@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தரணி ஆம்புலன்ஸ் – Advanced Life Support | காரூர்</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@400;700;900&family=Noto+Sans+Tamil:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC1F1F;
+    --red-dark: #9B1515;
+    --navy: #0D1B3E;
+    --navy-mid: #1A2D5A;
+    --off-white: #F4F5F7;
+    --gray: #6B7280;
+    --light-gray: #E8EBF0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans Tamil', 'Barlow', sans-serif; background: var(--off-white); color: var(--navy); overflow-x: hidden; }
+
+  /* LANG TOGGLE */
+  .lang-toggle {
+    position: fixed; top: 16px; right: 200px; z-index: 200;
+    display: flex; border-radius: 6px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .lang-btn {
+    padding: 6px 14px;
+    font-family: 'Noto Sans Tamil','Barlow',sans-serif;
+    font-size: 13px; font-weight: 700;
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);
+    border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .lang-btn.active { background: var(--red); color: white; }
+  .lang-btn:hover:not(.active) { background: rgba(255,255,255,0.18); color: white; }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,62,0.96); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px; border-bottom: 2px solid var(--red);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-circle {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 900; font-size: 15px; font-family: 'Noto Sans Tamil',sans-serif;
+    flex-shrink: 0;
+  }
+  .nav-brand-text { font-weight: 900; font-size: 17px; color: white; line-height: 1.2; }
+  .nav-brand-text .brand-ta { font-family: 'Noto Sans Tamil',sans-serif; }
+  .nav-brand-text .brand-en { font-family: 'Bebas Neue',sans-serif; font-size: 20px; letter-spacing: 1px; }
+  .nav-brand-text span { color: var(--red); }
+  .nav-cta {
+    background: var(--red); color: white; border: none; border-radius: 4px;
+    padding: 10px 20px; font-family: 'Barlow Condensed',sans-serif;
+    font-weight: 700; font-size: 15px; letter-spacing: 1px;
+    cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 8px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: white; animation: pulse-blink 1.2s ease-in-out infinite; }
+  @keyframes pulse-blink { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(0.7);} }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #14204A 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; padding: 80px 5vw 60px;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(204,31,31,0.12) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid-bg {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+    background-size:40px 40px; pointer-events:none;
+  }
+  .hero-content {
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px;
+    max-width:1200px; margin:0 auto; width:100%;
+  }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(204,31,31,0.2); border:1px solid rgba(204,31,31,0.5);
+    border-radius:100px; padding:6px 16px; color:#FF6B6B; font-size:13px; font-weight:700;
+    margin-bottom:20px; animation:fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-weight:900; line-height:1.1; color:white; margin-bottom:10px;
+    animation:fadeUp 0.7s ease 0.1s both;
+  }
+  .hero-title.ta { font-family:'Noto Sans Tamil',sans-serif; font-size:clamp(40px,6vw,68px); }
+  .hero-title.en { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,8vw,90px); line-height:0.95; letter-spacing:2px; }
+  .hero-title .red { color:var(--red); }
+  .hero-subtitle {
+    font-size:15px; font-weight:700; color:rgba(255,255,255,0.6); margin-bottom:26px;
+    animation:fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-subtitle.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:3px; text-transform:uppercase; font-size:18px; }
+  .hero-subtitle .line { display:inline-block; width:26px; height:2px; background:var(--red); vertical-align:middle; margin:0 8px; }
+  .hero-desc {
+    font-size:15px; line-height:1.8; color:rgba(255,255,255,0.65); margin-bottom:34px; max-width:440px;
+    animation:fadeUp 0.7s ease 0.3s both;
+  }
+  .hero-desc.en { font-family:'Barlow',sans-serif; }
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp 0.7s ease 0.4s both; }
+  .btn-primary {
+    background:var(--red); color:white; border:none; border-radius:4px; padding:14px 28px;
+    font-family:'Noto Sans Tamil','Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
+    cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:all 0.2s; box-shadow:0 4px 20px rgba(204,31,31,0.4);
+  }
+  .btn-primary:hover { background:var(--red-dark); transform:translateY(-2px); }
+  .btn-primary.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:1.5px; text-transform:uppercase; font-size:16px; }
+  .btn-secondary {
+    background:transparent; color:white; border:2px solid rgba(255,255,255,0.3); border-radius:4px; padding:14px 28px;
+    font-family:'Noto Sans Tamil','Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
+    cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s;
+  }
+  .btn-secondary:hover { border-color:white; background:rgba(255,255,255,0.08); }
+  .btn-secondary.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:1.5px; text-transform:uppercase; font-size:16px; }
+
+  /* AMBULANCE CARD */
+  .hero-visual { display:flex; flex-direction:column; align-items:center; animation:fadeUp 0.8s ease 0.3s both; }
+  .ambulance-card {
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px; padding:32px; backdrop-filter:blur(10px);
+    position:relative; overflow:hidden; width:100%; max-width:420px;
+  }
+  .ambulance-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--red),#FF6B6B,var(--red)); background-size:200% 100%;
+    animation:shimmer 2s linear infinite;
+  }
+  @keyframes shimmer { 0%{background-position:-200% 0;} 100%{background-position:200% 0;} }
+  .service-tag {
+    position:absolute; top:20px; right:20px; background:var(--red); color:white; border-radius:100px;
+    padding:4px 12px; font-weight:700; font-size:12px; display:flex; align-items:center; gap:5px;
+  }
+  .ambulance-icon-big { font-size:80px; text-align:center; margin:8px 0 16px; filter:drop-shadow(0 4px 12px rgba(204,31,31,0.3)); animation:float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  .card-stats {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px;
+    background:rgba(255,255,255,0.1); border-radius:8px; overflow:hidden; margin-top:16px;
+  }
+  .stat-item { background:rgba(255,255,255,0.05); padding:14px 10px; text-align:center; }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:28px; color:white; line-height:1; }
+  .stat-num span { color:var(--red); }
+  .stat-lbl { font-size:11px; color:rgba(255,255,255,0.5); margin-top:3px; }
+  .phone-display {
+    margin-top:16px; background:rgba(204,31,31,0.15); border:1px solid rgba(204,31,31,0.3);
+    border-radius:8px; padding:12px 16px; display:flex; align-items:center; justify-content:center; gap:10px;
+    color:white; font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:900; letter-spacing:2px;
+  }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ALERT STRIP */
+  .alert-strip { background:var(--red); padding:14px 5vw; display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .alert-text { font-weight:700; font-size:15px; color:white; }
+  .alert-text.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:1px; text-transform:uppercase; font-size:17px; }
+  .alert-divider { width:4px; height:4px; border-radius:50%; background:rgba(255,255,255,0.5); }
+
+  /* FEATURES */
+  .features { padding:80px 5vw; background:white; }
+  .section-label { font-weight:700; font-size:13px; color:var(--red); text-transform:uppercase; margin-bottom:10px; letter-spacing:2px; }
+  .section-label.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:3px; }
+  .section-title { font-weight:900; line-height:1.2; color:var(--navy); margin-bottom:12px; }
+  .section-title.ta { font-family:'Noto Sans Tamil',sans-serif; font-size:clamp(28px,4vw,44px); }
+  .section-title.en { font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5vw,52px); line-height:1; letter-spacing:1px; }
+  .section-desc { font-size:15px; color:var(--gray); max-width:540px; line-height:1.8; margin-bottom:48px; }
+  .section-desc.en { font-family:'Barlow',sans-serif; }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; max-width:1200px; margin:0 auto; }
+  .feature-card {
+    border:1.5px solid var(--light-gray); border-radius:12px; padding:28px 24px;
+    position:relative; overflow:hidden; transition:all 0.3s; cursor:default;
+  }
+  .feature-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .feature-card:hover { border-color:var(--red); transform:translateY(-4px); box-shadow:0 12px 32px rgba(204,31,31,0.1); }
+  .feature-card:hover::after { transform:scaleX(1); }
+  .feature-icon { width:52px; height:52px; border-radius:10px; background:rgba(204,31,31,0.08); display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:16px; transition:background 0.3s; }
+  .feature-card:hover .feature-icon { background:rgba(204,31,31,0.15); }
+  .feature-name { font-weight:700; font-size:16px; color:var(--navy); margin-bottom:8px; }
+  .feature-name.en { font-family:'Barlow Condensed',sans-serif; font-size:18px; letter-spacing:0.5px; }
+  .feature-desc { font-size:14px; color:var(--gray); line-height:1.7; }
+  .feature-desc.en { font-family:'Barlow',sans-serif; }
+
+  /* WHY */
+  .why { padding:80px 5vw; background:var(--navy); position:relative; overflow:hidden; }
+  .why::before { content:''; position:absolute; top:-100px; right:-100px; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle,rgba(204,31,31,0.15) 0%,transparent 70%); pointer-events:none; }
+  .why-inner { max-width:1200px; margin:0 auto; }
+  .why .section-label { color:#FF6B6B; }
+  .why .section-title { color:white; }
+  .why .section-desc { color:rgba(255,255,255,0.55); }
+  .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .why-points { display:flex; flex-direction:column; gap:20px; }
+  .why-point { display:flex; gap:16px; align-items:flex-start; padding:20px; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); transition:all 0.3s; }
+  .why-point:hover { background:rgba(255,255,255,0.09); border-color:rgba(204,31,31,0.4); }
+  .why-point-num { font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--red); line-height:1; flex-shrink:0; width:40px; }
+  .why-point-title { font-weight:700; font-size:16px; color:white; margin-bottom:5px; }
+  .why-point-title.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:0.5px; font-size:17px; }
+  .why-point-desc { font-size:14px; color:rgba(255,255,255,0.5); line-height:1.7; }
+  .why-point-desc.en { font-family:'Barlow',sans-serif; }
+  .why-callout { background:linear-gradient(135deg,rgba(204,31,31,0.2) 0%,rgba(204,31,31,0.05) 100%); border:1px solid rgba(204,31,31,0.3); border-radius:16px; padding:40px 32px; text-align:center; }
+  .callout-number { font-family:'Bebas Neue',sans-serif; font-size:80px; color:var(--red); line-height:1; }
+  .callout-divider { width:40px; height:2px; background:var(--red); margin:16px auto; }
+  .callout-label { font-weight:700; font-size:14px; color:rgba(255,255,255,0.6); margin-bottom:8px; }
+  .callout-label.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:3px; text-transform:uppercase; }
+  .callout-phone { font-family:'Bebas Neue',sans-serif; font-size:42px; color:white; letter-spacing:2px; }
+  .callout-sub { font-size:13px; color:rgba(255,255,255,0.4); margin-top:6px; }
+
+  /* COVERAGE */
+  .coverage { padding:80px 5vw; background:var(--off-white); }
+  .coverage-inner { max-width:1200px; margin:0 auto; text-align:center; }
+  .coverage-box { display:inline-flex; align-items:center; gap:14px; background:white; border:2px solid var(--light-gray); border-radius:12px; padding:20px 32px; margin-top:32px; box-shadow:0 4px 16px rgba(0,0,0,0.06); }
+  .coverage-icon { font-size:32px; }
+  .coverage-place { font-weight:900; font-size:20px; color:var(--navy); }
+  .coverage-place.en { font-family:'Barlow Condensed',sans-serif; font-size:22px; letter-spacing:1px; }
+  .coverage-sub { font-size:13px; color:var(--gray); margin-top:3px; }
+
+  /* CONTACT */
+  .contact { padding:80px 5vw; background:white; }
+  .contact-inner { max-width:900px; margin:0 auto; }
+  .contact-card { background:var(--navy); border-radius:20px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; }
+  .contact-left { padding:48px 40px; background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%); position:relative; overflow:hidden; }
+  .contact-left::after { content:'🚑'; position:absolute; right:-20px; bottom:-10px; font-size:120px; opacity:0.07; }
+  .contact-left .section-title { color:white; margin-bottom:16px; font-size:30px; }
+  .contact-left p { color:rgba(255,255,255,0.55); font-size:15px; line-height:1.8; margin-bottom:28px; }
+  .contact-right { padding:48px 40px; background:var(--red); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .contact-phone-label { font-weight:700; font-size:13px; color:rgba(255,255,255,0.6); margin-bottom:12px; }
+  .contact-phone-label.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:3px; text-transform:uppercase; }
+  .contact-phone { font-family:'Bebas Neue',sans-serif; font-size:52px; color:white; letter-spacing:3px; line-height:1; }
+  .contact-phone-sub { font-size:13px; color:rgba(255,255,255,0.6); margin-top:8px; }
+  .contact-divider { width:32px; height:2px; background:rgba(255,255,255,0.3); margin:24px auto; }
+  .contact-address { font-size:14px; color:rgba(255,255,255,0.8); line-height:1.7; }
+  .call-btn { margin-top:28px; background:white; color:var(--red); border:none; border-radius:8px; padding:14px 32px; font-weight:900; font-size:16px; cursor:pointer; text-decoration:none; display:inline-block; transition:all 0.2s; box-shadow:0 4px 16px rgba(0,0,0,0.2); }
+  .call-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+  .call-btn.en { font-family:'Barlow Condensed',sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:18px; }
+
+  /* FOOTER */
+  footer { background:#070E20; padding:28px 5vw; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+  .footer-brand { font-weight:700; font-size:16px; color:rgba(255,255,255,0.5); }
+  .footer-brand.en { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:2px; }
+  .footer-brand span { color:var(--red); }
+  .footer-note { font-size:13px; color:rgba(255,255,255,0.25); }
+
+  /* FLOAT CALL */
+  .float-call { position:fixed; bottom:28px; right:28px; z-index:200; width:60px; height:60px; border-radius:50%; background:var(--red); display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 4px 20px rgba(204,31,31,0.5); text-decoration:none; animation:pulse-ring 2s ease-in-out infinite; transition:transform 0.2s; }
+  .float-call:hover { transform:scale(1.1); }
+  @keyframes pulse-ring { 0%{box-shadow:0 0 0 0 rgba(204,31,31,0.7),0 4px 20px rgba(204,31,31,0.5);} 70%{box-shadow:0 0 0 14px rgba(204,31,31,0),0 4px 20px rgba(204,31,31,0.5);} 100%{box-shadow:0 0 0 0 rgba(204,31,31,0),0 4px 20px rgba(204,31,31,0.5);} }
+
+  /* LANGUAGE SHOW/HIDE */
+  .ta-text, .en-text { display:none; }
+  body.lang-ta .ta-text { display:revert; }
+  body.lang-en .en-text { display:revert; }
+
+  @media (max-width:900px) {
+    .hero-content { grid-template-columns:1fr; gap:40px; }
+    .why-grid { grid-template-columns:1fr; }
+    .contact-card { grid-template-columns:1fr; }
+    .lang-toggle { right:110px; }
+  }
+  @media (max-width:600px) {
+    .hero { padding:80px 5vw 48px; }
+    .features-grid { grid-template-columns:1fr; }
+    .lang-toggle { right:90px; }
+  }
+</style>
+</head>
+<body class="lang-ta">
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+  <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo-circle ta-text">த</div>
+    <div class="nav-logo-circle en-text" style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0;">DA</div>
+    <div class="nav-brand-text">
+      <div class="ta-text brand-ta"><span>தரணி</span> ஆம்புலன்ஸ்</div>
+      <div class="en-text brand-en"><span>DHARANI</span> AMBULANCE</div>
+    </div>
+  </div>
+  <a href="tel:9626900108" class="nav-cta">
+    <div class="pulse-dot"></div> 9626900108
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div>
+      <!-- TAMIL -->
+      <div class="ta-text">
+        <div class="hero-badge"><div class="pulse-dot" style="background:var(--red);"></div> 24 × 7 சேவை</div>
+        <h1 class="hero-title ta"><span class="red">தரணி</span><br>ஆம்புலன்ஸ்</h1>
+        <p class="hero-subtitle">
+          <span class="line"></span> உயிர் காக்கும் சேவை <span class="line"></span>
+        </p>
+        <p class="hero-desc">காரூரில் இருந்து செயல்படும் முழுமையான ICU வசதிகளுடன் கூடிய ஆம்புலன்ஸ் சேவை. ஒவ்வொரு நொடியும் மதிப்புமிக்கது — நாங்கள் உங்களுக்காக தயாராக இருக்கிறோம்.</p>
+        <div class="hero-actions">
+          <a href="tel:9626900108" class="btn-primary">📞 இப்போதே அழைக்கவும்</a>
+          <a href="#features" class="btn-secondary">எங்கள் சேவைகள் ↓</a>
+        </div>
+      </div>
+      <!-- ENGLISH -->
+      <div class="en-text">
+        <div class="hero-badge"><div class="pulse-dot" style="background:var(--red);"></div> Available 24 × 7</div>
+        <h1 class="hero-title en"><span class="red">DHARANI</span><br>AMBULANCE</h1>
+        <p class="hero-subtitle en"><span class="line"></span> Advanced Life Support <span class="line"></span></p>
+        <p class="hero-desc en">Fully equipped ICU-grade ambulance service based in Karur. When every second counts, we're there — with expert paramedics, life-saving equipment, and zero delay.</p>
+        <div class="hero-actions">
+          <a href="tel:9626900108" class="btn-primary en">📞 Call Now</a>
+          <a href="#features" class="btn-secondary en">Our Services ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ambulance-card">
+        <div class="service-tag">
+          <div class="pulse-dot"></div>
+          <span class="ta-text" style="font-family:'Noto Sans Tamil',sans-serif;font-size:12px;">நேரலை 24/7</span>
+          <span class="en-text" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;font-size:13px;">LIVE 24/7</span>
+        </div>
+        <div class="ambulance-icon-big">🚑</div>
+        <div class="card-stats">
+          <div class="stat-item">
+            <div class="stat-num">24<span>h</span></div>
+            <div class="stat-lbl ta-text">எப்போதும்</div>
+            <div class="stat-lbl en-text" style="font-family:'Barlow',sans-serif;letter-spacing:1px;font-size:11px;">Always On</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num"><span>#</span>1</div>
+            <div class="stat-lbl ta-text">ALS சேவை</div>
+            <div class="stat-lbl en-text" style="font-family:'Barlow',sans-serif;letter-spacing:1px;font-size:11px;">ALS Unit</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">ICU</div>
+            <div class="stat-lbl ta-text">வசதி</div>
+            <div class="stat-lbl en-text" style="font-family:'Barlow',sans-serif;letter-spacing:1px;font-size:11px;">Equipped</div>
+          </div>
+        </div>
+        <div class="phone-display">📞 96269 00108</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERT STRIP -->
+<div class="alert-strip">
+  <span class="alert-text ta-text">🚨 அவசர சேவை</span>
+  <span class="alert-text en en-text">🚨 Emergency Response</span>
+  <div class="alert-divider"></div>
+  <span class="alert-text ta-text">காரூர் மற்றும் சுற்றுவட்டாரம்</span>
+  <span class="alert-text en en-text">Karur &amp; Surrounding Areas</span>
+  <div class="alert-divider"></div>
+  <span class="alert-text en-text" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">📞 9626900108</span>
+  <span class="alert-text ta-text">📞 9626900108</span>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="ta-text">
+      <div class="section-label">எங்கள் சேவைகள்</div>
+      <h2 class="section-title ta">அவசரகால சேவைக்கு<br>முழுமையாக தயார்</h2>
+      <p class="section-desc">எங்கள் ஆம்புலன்ஸில் மருத்துவமனை தரத்திலான உபகரணங்கள் உள்ளன — நீங்கள் அழைத்த நிமிடம் முதலே சிகிச்சை தொடங்கும்.</p>
+    </div>
+    <div class="en-text">
+      <div class="section-label en">What We Offer</div>
+      <h2 class="section-title en">FULLY EQUIPPED FOR<br>EVERY EMERGENCY</h2>
+      <p class="section-desc en">Our ambulance carries hospital-grade equipment so critical care begins the moment we reach you.</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <div class="feature-card">
+        <div class="feature-icon">🛏️</div>
+        <div class="feature-name ta-text">முழுமையான ICU அமைப்பு</div>
+        <div class="feature-name en en-text">Fully Equipped ICU Setup</div>
+        <div class="feature-desc ta-text">ஆம்புலன்ஸிற்குள் மருத்துவமனை தரமான தீவிர சிகிச்சை அமைப்பு — மிகவும் நோய்வாய்ப்பட்ட நோயாளிகளுக்காக தயார்.</div>
+        <div class="feature-desc en en-text">Hospital-grade intensive care unit inside the ambulance, ready for the most critical patients en route.</div>
+      </div>
+      <!-- Card 2 -->
+      <div class="feature-card">
+        <div class="feature-icon">🫁</div>
+        <div class="feature-name ta-text">ஆக்சிஜன் மற்றும் வென்டிலேட்டர்</div>
+        <div class="feature-name en en-text">Oxygen &amp; Ventilator Support</div>
+        <div class="feature-desc ta-text">சுவாச அவசரநிலைகளுக்காக மருத்துவ தர ஆக்சிஜன் மற்றும் வென்டிலேட்டர் வசதி.</div>
+        <div class="feature-desc en en-text">Medical-grade oxygen supply and mechanical ventilator for patients with respiratory emergencies.</div>
+      </div>
+      <!-- Card 3 -->
+      <div class="feature-card">
+        <div class="feature-icon">💓</div>
+        <div class="feature-name ta-text">இதய மானிட்டர் & டெஃபிப்ரிலேட்டர்</div>
+        <div class="feature-name en en-text">Cardiac Monitor &amp; Defibrillator</div>
+        <div class="feature-desc ta-text">தொடர்ச்சியான ECG கண்காணிப்பு மற்றும் இதயத்தடை நிலைகளை நிர்வகிக்க AED டெஃபிப்ரிலேட்டர்.</div>
+        <div class="feature-desc en en-text">Continuous ECG monitoring and AED defibrillator to manage cardiac events during transport.</div>
+      </div>
+      <!-- Card 4 -->
+      <div class="feature-card">
+        <div class="feature-icon">❄️</div>
+        <div class="feature-name ta-text">பிரீஸர் பாக்ஸ் வசதி</div>
+        <div class="feature-name en en-text">Attached Freezer Box</div>
+        <div class="feature-desc ta-text">உறுப்பு மற்றும் உடல் போக்குவரத்துக்கான வெப்பநிலை கட்டுப்படுத்தப்பட்ட பிரீஸர் பாக்ஸ்.</div>
+        <div class="feature-desc en en-text">Temperature-controlled freezer box for organ/body transport with dignity and care.</div>
+      </div>
+      <!-- Card 5 -->
+      <div class="feature-card">
+        <div class="feature-icon">👨‍⚕️</div>
+        <div class="feature-name ta-text">நிபுணர் மருத்துவக் குழு</div>
+        <div class="feature-name en en-text">Expert Medical Team</div>
+        <div class="feature-desc ta-text">பயிற்சி பெற்ற மருத்துவர்கள் மற்றும் பாரா மெடிக்கல் நிபுணர்கள் — முதல் நிமிடத்திலிருந்தே சிகிச்சை.</div>
+        <div class="feature-desc en en-text">Trained doctors and paramedical professionals on board, delivering care from the first moment.</div>
+      </div>
+      <!-- Card 6 -->
+      <div class="feature-card">
+        <div class="feature-icon">🕐</div>
+        <div class="feature-name ta-text">24 × 7 சேவை</div>
+        <div class="feature-name en en-text">24 × 7 Service</div>
+        <div class="feature-desc ta-text">விடுமுறை இல்லாமல், தாமதமின்றி — நாள் முழுவதும் ஒவ்வொரு அழைப்பிற்கும் உடனடி பதில்.</div>
+        <div class="feature-desc en en-text">Round-the-clock availability — no holidays, no delays. We answer every call, every hour.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="ta-text">
+      <div class="section-label">ஏன் எங்களை தேர்ந்தெடுக்கணும்?</div>
+      <h2 class="section-title ta">மிக முக்கியமான<br>தருணத்தில் நம்பகமானவர்கள்</h2>
+      <p class="section-desc">தரணி ஆம்புலன்ஸ் ஒரே நோக்கத்துடன் கட்டப்பட்டது: நோயாளிகளுக்கு தேவையான சிகிச்சையை விரைவில் வழங்குவது.</p>
+    </div>
+    <div class="en-text">
+      <div class="section-label en">Why Choose Us</div>
+      <h2 class="section-title en">TRUSTED WHEN<br>IT MATTERS MOST</h2>
+      <p class="section-desc en">Dharani Ambulance is built around one goal: getting critically ill patients the care they need, fast.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-num">01</div>
+          <div>
+            <div class="why-point-title ta-text">விரைவான பதில்</div>
+            <div class="why-point-title en en-text">Rapid Response</div>
+            <div class="why-point-desc ta-text">உடனடியாக செயல்படுகிறோம் — காத்திருக்க வேண்டாம், உடனே உங்கள் இடத்திற்கு வருகிறோம்.</div>
+            <div class="why-point-desc en en-text">We mobilize immediately. No wait times, no hold queues — instant dispatch to your location.</div>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">02</div>
+          <div>
+            <div class="why-point-title ta-text">ICU தர உபகரணங்கள்</div>
+            <div class="why-point-title en en-text">ICU-Grade Equipment</div>
+            <div class="why-point-desc ta-text">அனைத்து உபகரணங்களும் மருத்துவமனை தரத்தில் பராமரிக்கப்பட்டு தொடர்ந்து சோதிக்கப்படுகின்றன.</div>
+            <div class="why-point-desc en en-text">Every piece of life-saving equipment is maintained to hospital standards and regularly inspected.</div>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">03</div>
+          <div>
+            <div class="why-point-title ta-text">பயிற்சி பெற்ற நிபுணர்கள்</div>
+            <div class="why-point-title en en-text">Trained Professionals</div>
+            <div class="why-point-desc ta-text">எங்கள் மருத்துவர்கள் அவசர சிகிச்சையில் பயிற்சி பெற்றவர்கள் — சிறந்த முடிவை உறுதி செய்கிறோம்.</div>
+            <div class="why-point-desc en en-text">Our paramedics and doctors are trained in emergency care, ensuring the best outcome on every call.</div>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">04</div>
+          <div>
+            <div class="why-point-title ta-text">உள்ளூர் மற்றும் நம்பகமானவர்கள்</div>
+            <div class="why-point-title en en-text">Local &amp; Reliable</div>
+            <div class="why-point-desc ta-text">காரூரை தளமாகக் கொண்டவர்கள் — சாலைகளும் மருத்துவமனைகளும் நன்கு தெரியும், பயணநேரம் குறைகிறது.</div>
+            <div class="why-point-desc en en-text">Based in Karur, we know the roads and hospitals, minimising transit time for patients.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-callout">
+        <div class="callout-number">24/7</div>
+        <div class="callout-divider"></div>
+        <div class="callout-label ta-text">அவசர உதவி எண்</div>
+        <div class="callout-label en en-text">Emergency Helpline</div>
+        <div class="callout-phone">9626900108</div>
+        <div class="callout-sub ta-text">காரூர், தமிழ்நாடு</div>
+        <div class="callout-sub en-text" style="font-family:'Barlow',sans-serif;">Karur, Tamil Nadu</div>
+        <br>
+        <a href="tel:9626900108" class="btn-primary ta-text" style="justify-content:center;width:100%;font-size:16px;margin-top:8px;">📞 இப்போதே அழைக்கவும்</a>
+        <a href="tel:9626900108" class="btn-primary en en-text" style="justify-content:center;width:100%;font-size:16px;margin-top:8px;">📞 CALL NOW</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage">
+  <div class="coverage-inner">
+    <div class="ta-text">
+      <div class="section-label">சேவை பகுதி</div>
+      <h2 class="section-title ta">நாங்கள் எங்கு சேவை செய்கிறோம்</h2>
+      <p class="section-desc" style="margin:12px auto 0;text-align:center;">காரூர் மற்றும் தமிழ்நாட்டின் சுற்றுவட்டார பகுதிகளில் பெருமையுடன் சேவை செய்கிறோம்.</p>
+    </div>
+    <div class="en-text">
+      <div class="section-label en">Service Location</div>
+      <h2 class="section-title en">WHERE WE SERVE</h2>
+      <p class="section-desc en" style="margin:12px auto 0;text-align:center;">Proudly serving Karur and surrounding regions of Tamil Nadu.</p>
+    </div>
+    <div style="display:flex;justify-content:center;">
+      <div class="coverage-box">
+        <div class="coverage-icon">📍</div>
+        <div>
+          <div class="coverage-place ta-text">வேலையுத்தம்பாளையம், காரூர்</div>
+          <div class="coverage-place en en-text">Velayuthampalayam, Karur</div>
+          <div class="coverage-sub ta-text">தமிழ்நாடு, இந்தியா</div>
+          <div class="coverage-sub en-text" style="font-family:'Barlow',sans-serif;">Tamil Nadu, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="ta-text" style="text-align:center;">
+      <div class="section-label" style="text-align:center;">தொடர்பு கொள்ளவும்</div>
+      <h2 class="section-title ta" style="text-align:center;margin-bottom:36px;">எங்களை அழையுங்கள்</h2>
+    </div>
+    <div class="en-text" style="text-align:center;">
+      <div class="section-label en" style="text-align:center;">Reach Us</div>
+      <h2 class="section-title en" style="text-align:center;margin-bottom:36px;">GET IN TOUCH</h2>
+    </div>
+    <div class="contact-card">
+      <div class="contact-left">
+        <div class="section-label ta-text" style="color:#FF8080;">அவசர தொடர்பு</div>
+        <div class="section-label en en-text" style="color:#FF8080;">Emergency Contact</div>
+        <h3 class="section-title ta ta-text" style="color:white;font-size:28px;">தரணி<br>ஆம்புலன்ஸ்</h3>
+        <h3 class="section-title en en-text" style="color:white;font-size:32px;">DHARANI<br>AMBULANCE</h3>
+        <p class="ta-text">அவசர மருத்துவ போக்குவரத்து, தீவிர சிகிச்சை அவசரநிலைகள் மற்றும் நோயாளி இடமாற்றத்திற்கு 24 மணி நேரமும் தயாராக உள்ளோம்.</p>
+        <p class="en-text" style="font-family:'Barlow',sans-serif;">Available around the clock for medical transport, critical care emergencies, and patient transfers. One call is all it takes.</p>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.5);font-size:14px;margin-top:24px;">
+          <span>📍</span>
+          <span class="ta-text">வேலையுத்தம்பாளையம், காரூர், தமிழ்நாடு</span>
+          <span class="en-text" style="font-family:'Barlow',sans-serif;">Velayuthampalayam, Karur, Tamil Nadu</span>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-phone-label ta-text">அவசர உதவி எண்</div>
+        <div class="contact-phone-label en en-text">Emergency Helpline</div>
+        <div class="contact-phone">9626900108</div>
+        <div class="contact-phone-sub ta-text">24 மணி நேரமும் · வாரம் 7 நாளும்</div>
+        <div class="contact-phone-sub en-text" style="font-family:'Barlow',sans-serif;">Available 24 hours · 7 days</div>
+        <div class="contact-divider"></div>
+        <div class="contact-address ta-text">வேலையுத்தம்பாளையம்,<br>காரூர், தமிழ்நாடு</div>
+        <div class="contact-address en-text" style="font-family:'Barlow',sans-serif;">Velayuthampalayam,<br>Karur, Tamil Nadu</div>
+        <a href="tel:9626900108" class="call-btn ta-text">📞 இப்போதே அழைக்கவும்</a>
+        <a href="tel:9626900108" class="call-btn en en-text">📞 CALL NOW</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand ta-text"><span>தரணி</span> ஆம்புலன்ஸ்</div>
+  <div class="footer-brand en en-text"><span>DHARANI</span> AMBULANCE</div>
+  <div class="footer-note ta-text">உயிர் காக்கும் சேவை · காரூர் · 9626900108</div>
+  <div class="footer-note en-text" style="font-family:'Barlow',sans-serif;">Advanced Life Support · Karur · 9626900108</div>
+  <div class="footer-note">© 2026 தரணி ஆம்புலன்ஸ்.</div>
+</footer>
+
+<!-- FLOAT CALL -->
+<a href="tel:9626900108" class="float-call">📞</a>
+
+<script>
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.getElementById('btn-ta').classList.toggle('active', lang === 'ta');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+}
+</script>
+</body>
+</html>
